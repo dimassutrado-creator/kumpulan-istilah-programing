@@ -76,7 +76,7 @@
           <input 
             type="text" 
             id="searchInput"
-            placeholder="Cari istilah (misal: Responsive, API, Database, Dark Mode)..."
+            placeholder="Cari istilah (misal: Responsive, Frontend, API, Database, Env)..."
             class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
           />
         </div>
@@ -148,7 +148,7 @@
 
   <!-- JavaScript Logic -->
   <script>
-    // Data Istilah Programming untuk Prompt AI
+    // Data Istilah Programming Lengkap (40 Istilah)
     const termsData = [
       {
         id: "responsive-design",
@@ -309,12 +309,175 @@
         definition: "Fitur untuk mengunduh laporan atau data yang ada di dalam aplikasi web menjadi file dokumen (seperti Excel/CSV atau PDF).",
         analog: "Mencetak dokumen fisik dari layar komputer.",
         promptExample: "Tambahkan tombol 'Export Data' untuk mengunduh data tabel transaksi dalam format file CSV."
+      },
+      // --- ISTILAH BARU TAMBAHAN ---
+      {
+        id: "frontend",
+        term: "Frontend",
+        category: "Arsitektur Web",
+        definition: "Semua bagian aplikasi web yang terlihat langsung dan dapat diinteraksi oleh pengguna (seperti tombol, warna, teks, dan animasi).",
+        analog: "Etalase dan dekorasi dalam toko fisik.",
+        promptExample: "Buatkan kode Frontend menggunakan HTML dan Tailwind CSS untuk halaman landing page produk."
+      },
+      {
+        id: "backend",
+        term: "Backend",
+        category: "Arsitektur Web",
+        definition: "Bagian sistem di belakang layar yang menangani pemrosesan data, logika bisnis, perhitungan, dan komunikasi dengan database.",
+        analog: "Dapur dan gudang penyimpanan di bagian belakang restoran.",
+        promptExample: "Buatkan logika Backend sederhana menggunakan Node.js untuk memproses pendaftaran akun pengguna baru."
+      },
+      {
+        id: "fullstack",
+        term: "Fullstack",
+        category: "Arsitektur Web",
+        definition: "Pengembangan aplikasi yang mencakup pembuatan tampilan depan (Frontend) sekaligus sistem belakang layar (Backend) secara menyeluruh.",
+        analog: "Seorang koki yang juga melayani pelanggan di meja kasir.",
+        promptExample: "Buatkan aplikasi Fullstack sederhana untuk mencatat keuangan pribadi dalam satu file tunggal."
+      },
+      {
+        id: "env-variables",
+        term: "Environment Variables (.env)",
+        category: "Keamanan & Pengguna",
+        definition: "File rahasia tempat menyimpan kata sandi, kunci API, dan konfigurasi sensitif agar tidak bocor ke publik.",
+        analog: "Brankas tersembunyi untuk menyimpan kunci cadangan dan surat berharga.",
+        promptExample: "Simpan kunci API OpenAI di dalam file .env agar aman dan tidak terlihat langsung pada kode utama."
+      },
+      {
+        id: "webhook",
+        term: "Webhook",
+        category: "Backend & Data",
+        definition: "Sistem notifikasi otomatis antar aplikasi saat terjadi suatu kejadian tertentu (misal: pembayaran sukses dari Payment Gateway).",
+        analog: "SMS notifikasi otomatis dari bank saat ada uang masuk ke rekening Anda.",
+        promptExample: "Buatkan endpoint Webhook untuk menerima status pembayaran otomatis dari Midtrans."
+      },
+      {
+        id: "cdn",
+        term: "CDN (Content Delivery Network)",
+        category: "Arsitektur Web",
+        definition: "Jaringan server global yang menyimpan salinan gambar atau file web Anda agar bisa diakses sangat cepat dari lokasi mana pun.",
+        analog: "Membuka cabang minimarket di setiap kota agar pembeli tidak perlu ke pusat.",
+        promptExample: "Muat pustaka gambar ikon dan CSS menggunakan CDN agar halaman web dimuat lebih cepat."
+      },
+      {
+        id: "orm",
+        term: "ORM (Object-Relational Mapping)",
+        category: "Backend & Data",
+        definition: "Alat yang memudahkan developer mengelola database dengan bahasa pemrograman biasa tanpa perlu menulis perintah SQL yang rumit.",
+        analog: "Penerjemah bahasa yang membantu Anda memesan makanan di luar negeri.",
+        promptExample: "Gunakan Prisma ORM untuk mengelola tabel database pengguna dan postingan."
+      },
+      {
+        id: "rate-limiting",
+        term: "Rate Limiting",
+        category: "Keamanan & Pengguna",
+        definition: "Aturan pembatasan jumlah percobaan atau klik dari satu pengguna dalam jangka waktu tertentu untuk mencegah serangan jahat/spam.",
+        analog: "Batasan maksimal 3 kali salah memasukkan PIN ATM sebelum kartu terblokir.",
+        promptExample: "Berikan fitur Rate Limiting maksimal 5 kali percobaan login per menit untuk keamanan."
+      },
+      {
+        id: "seo-friendly",
+        term: "SEO (Search Engine Optimization)",
+        category: "Fitur & Logika",
+        definition: "Teknik struktur kode agar website mudah ditemukan dan nangkring di halaman pertama Google.",
+        analog: "Memasang plang toko yang besar dan terang di pinggir jalan raya utama.",
+        promptExample: "Pastikan kode HTML ini SEO-friendly dengan menyertakan tag Meta Title, Description, dan OpenGraph."
+      },
+      {
+        id: "ssr",
+        term: "SSR (Server-Side Rendering)",
+        category: "Arsitektur Web",
+        definition: "Teknik memproses dan menyiapkan tampilan web di komputer server terlebih dahulu sebelum dikirim utuh ke browser pengguna.",
+        analog: "Makanan yang disajikan sudah matang dan siap dimakan di atas meja.",
+        promptExample: "Gunakan metode SSR pada Next.js agar artikel blog di-render cepat di mesin pencari Google."
+      },
+      {
+        id: "csr",
+        term: "CSR (Client-Side Rendering)",
+        category: "Arsitektur Web",
+        definition: "Teknik di mana browser HP/PC pengguna yang bertugas merakit dan memproses tampilan web menggunakan JavaScript.",
+        analog: "Membeli paket Mebel IKEA yang harus Anda rakit sendiri di rumah.",
+        promptExample: "Buatkan aplikasi berbasis CSR dengan React JS untuk dashboard interaktif."
+      },
+      {
+        id: "middleware",
+        term: "Middleware",
+        category: "Keamanan & Pengguna",
+        definition: "Fungsi perantara yang memeriksa setiap permintaan pengguna sebelum diperbolehkan masuk ke halaman utama aplikasi.",
+        analog: "Petugas pos pemeriksaan tiket sebelum Anda masuk ke peron stasiun.",
+        promptExample: "Buatkan Middleware yang mengecek apakah pengguna sudah login sebelum membuka halaman /dashboard."
+      },
+      {
+        id: "caching",
+        term: "Cache / Caching",
+        category: "Backend & Data",
+        definition: "Proses menyimpan data sementara di memori cepat agar saat diminta kembali, aplikasi tidak perlu memproses ulang dari awal.",
+        analog: "Fotokopi resep masakan favorit agar tidak perlu buka buku tebal tiap hari.",
+        promptExample: "Terapkan Caching pada data katalog produk agar respon server lebih kilat."
+      },
+      {
+        id: "websocket",
+        term: "Websocket / Realtime",
+        category: "Backend & Data",
+        definition: "Koneksi dua arah secara terus-menerus yang memungkinkan data dikirim instan tanpa perlu merefresh halaman.",
+        analog: "Panggilan telepon seluler yang tersambung langsung tanpa henti.",
+        promptExample: "Gunakan Websocket untuk membuat fitur obrolan (live chat) interaktif secara realtime."
+      },
+      {
+        id: "ssl-https",
+        term: "SSL / HTTPS (Gembok Hijau)",
+        category: "Keamanan & Pengguna",
+        definition: "Protokol keamanan yang mengunci dan mengacak data komunikasi antara browser dan website agar tidak bisa diintip peretas.",
+        analog: "Pengiriman uang menggunakan mobil lapis baja dan pengawalan ketat.",
+        promptExample: "Pastikan semua panggilan API dialihkan menggunakan protokol aman HTTPS."
+      },
+      {
+        id: "session-cookie",
+        term: "Session & Cookie",
+        category: "Keamanan & Pengguna",
+        definition: "Data berukuran kecil yang disimpan di browser untuk mengingat Anda yang sedang login atau barang di keranjang belanja.",
+        analog: "Cap stempel di tangan saat masuk wahana agar bebas keluar masuk tanpa beli tiket lagi.",
+        promptExample: "Simpan token login ke dalam HTTP-Only Cookie agar aman dari peretasan script."
+      },
+      {
+        id: "refactoring",
+        term: "Refactoring Code",
+        category: "Prompting AI Special",
+        definition: "Proses merapikan dan membersihkan susunan kode program agar lebih efisien dan mudah dibaca tanpa mengubah hasilnya.",
+        analog: "Merapikan tumpukan kabel yang berantakan di balik meja TV.",
+        promptExample: "Tolong lakukan Refactoring pada kode JavaScript ini agar lebih singkat, bersih, dan cepat diproses."
+      },
+      {
+        id: "breakpoints",
+        term: "Responsive Breakpoints",
+        category: "UI & Tampilan",
+        definition: "Patokan batas lebar layar tertentu (misal: Mobile 640px, Desktop 1024px) di mana tata letak web akan berganti bentuk.",
+        analog: "Ukuran baju S, M, L, dan XL.",
+        promptExample: "Atur Breakpoints agar tabel berganti menjadi tampilan kartu saat dibuka di layar bawah 640px."
+      },
+      {
+        id: "form-state",
+        term: "Form Handling",
+        category: "Frontend & Logika",
+        definition: "Pengelolaan proses input data dari pengguna, mulai dari pengetikan, pengiriman, hingga pembersihan isi formulir.",
+        analog: "Kotak surat pengaduan di kantor pos.",
+        promptExample: "Buatkan Form Handling untuk masukan pengguna yang otomatis mengosongkan kolom setelah dikirim."
+      },
+      {
+        id: "error-handling",
+        term: "Error Handling & Catching",
+        category: "Fitur & Logika",
+        definition: "Antisipasi penanganan saat terjadi kendala/rusak agar aplikasi tidak mendadak mati dan memberikan pesan yang jelas.",
+        analog: "Ban serep dan kantung udara (airbag) pada mobil.",
+        promptExample: "Beri Error Handling jika jaringan terputus, tampilkan pesan 'Koneksi gagal, coba lagi'."
       }
     ];
 
-    // Persistence Fallback Keys
-    const FAV_KEY = 'kamus_ai_favs_v2';
-    const LEARNED_KEY = 'kamus_ai_learned_v2';
+    // Persistence Keys (Mendukung V1 dan V2 agar data lama tidak hilang)
+    const FAV_KEY_V2 = 'kamus_ai_favs_v2';
+    const LEARNED_KEY_V2 = 'kamus_ai_learned_v2';
+    const FAV_KEY_V1 = 'prompt_kamus_favs';
+    const LEARNED_KEY_V1 = 'prompt_kamus_learned';
 
     let favorites = [];
     let learned = [];
@@ -326,23 +489,37 @@
     // Extracted categories
     const categories = ['Semua', ...new Set(termsData.map(item => item.category))];
 
-    // Load Data with Safe Dual-Storage Fallback
+    // Load Data with Migration Fallback (Menjaga data lama Anda di GitHub tetap ada!)
     function loadSavedState() {
       try {
-        const favData = localStorage.getItem(FAV_KEY);
-        const learnedData = localStorage.getItem(LEARNED_KEY);
-        if (favData) favorites = JSON.parse(favData);
-        if (learnedData) learned = JSON.parse(learnedData);
+        const favData2 = localStorage.getItem(FAV_KEY_V2);
+        const learnedData2 = localStorage.getItem(LEARNED_KEY_V2);
+        const favData1 = localStorage.getItem(FAV_KEY_V1);
+        const learnedData1 = localStorage.getItem(LEARNED_KEY_V1);
+
+        if (favData2) {
+          favorites = JSON.parse(favData2);
+        } else if (favData1) {
+          favorites = JSON.parse(favData1);
+        }
+
+        if (learnedData2) {
+          learned = JSON.parse(learnedData2);
+        } else if (learnedData1) {
+          learned = JSON.parse(learnedData1);
+        }
       } catch (err) {
         console.warn('LocalStorage error, fallback ke memori sementara', err);
       }
     }
 
-    // Save Data safely
+    // Save Data safely to all keys
     function saveState() {
       try {
-        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-        localStorage.setItem(LEARNED_KEY, JSON.stringify(learned));
+        localStorage.setItem(FAV_KEY_V2, JSON.stringify(favorites));
+        localStorage.setItem(LEARNED_KEY_V2, JSON.stringify(learned));
+        localStorage.setItem(FAV_KEY_V1, JSON.stringify(favorites));
+        localStorage.setItem(LEARNED_KEY_V1, JSON.stringify(learned));
       } catch (err) {
         console.warn('Gagal menyimpan ke LocalStorage', err);
       }
