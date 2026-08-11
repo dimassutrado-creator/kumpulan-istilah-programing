@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamus Istilah Programming untuk Prompt AI</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-sm shadow-indigo-200">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">Kamus Prompt AI Programming</h1>
+              <p class="text-xs text-slate-500 font-medium">Panduan istilah teknis untuk orang awam saat membuat aplikasi dengan AI</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Tracker Brief -->
+        <div class="flex items-center gap-3 bg-slate-100 p-2.5 rounded-2xl text-xs font-semibold text-slate-600 self-start md:self-auto border border-slate-200/60">
+          <div class="flex items-center gap-1.5 px-2 py-1 bg-white rounded-lg shadow-sm">
+            <i data-lucide="star" class="w-4 h-4 text-amber-500 fill-amber-500"></i>
+            <span>Favorit: <strong id="favCount" class="text-indigo-600">0</strong></span>
+          </div>
+          <div class="flex items-center gap-1.5 px-2 py-1 bg-white rounded-lg shadow-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 fill-emerald-100"></i>
+            <span>Paham: <strong id="learnedCount" class="text-emerald-600">0</strong>/<span id="totalCount">0</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Hero / Intro Banner -->
+    <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 text-white rounded-3xl p-6 sm:p-8 mb-8 shadow-xl shadow-indigo-900/10 relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 max-w-2xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/30 text-indigo-200 mb-3 border border-indigo-400/30">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Siap Pakai Untuk ChatGPT, Claude, Gemini & Bolt
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Bingung pilih istilah saat suruh AI bikin web?</h2>
+        <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-4">
+          Gunakan glosarium ini untuk menemukan kata kunci teknis yang tepat. Salin istilah atau contoh prompt-nya agar AI menghasilkan aplikasi sesuai harapan Anda!
+        </p>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="space-y-4 mb-8">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-grow">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </div>
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Cari istilah (misal: Responsive, API, Database, Dark Mode)..."
+            class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+          />
+        </div>
+
+        <!-- Quick Filter Toggle Buttons (View Modes) -->
+        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <button 
+            id="btnAll" 
+            onclick="setSpecialFilter('all')" 
+            class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm"
+          >
+            Semua
+          </button>
+          <button 
+            id="btnFav" 
+            onclick="setSpecialFilter('fav')" 
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500"></i> Favorit
+          </button>
+          <button 
+            id="btnLearned" 
+            onclick="setSpecialFilter('learned')" 
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-1.5"
+          >
+            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-500"></i> Dipahami
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="categoryContainer">
+        <!-- JS akan me-render kategori di sini -->
+      </div>
+    </div>
+
+    <!-- Terms Grid Container -->
+    <div id="termsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Cards rendered dynamically via JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200 mt-4">
+      <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="file-question" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-lg font-bold text-slate-800 mb-1">Istilah Tidak Ditemukan</h3>
+      <p class="text-sm text-slate-500 max-w-sm mx-auto">Coba gunakan kata kunci lain atau pilih kategori "Semua" untuk melihat daftar lengkap.</p>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 ease-out pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+      <div class="bg-emerald-500/20 text-emerald-400 p-1.5 rounded-xl">
+        <i data-lucide="check" class="w-4 h-4"></i>
+      </div>
+      <span id="toastMessage" class="text-xs font-medium pr-2">Teks berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+      <p>© 2026 Kamus Istilah Prompting AI. Data tersimpan otomatis di browser HP/PC Anda.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Data Istilah Programming untuk Prompt AI
+    const termsData = [
+      {
+        id: "responsive-design",
+        term: "Responsive Design",
+        category: "UI & Tampilan",
+        definition: "Kemampuan tampilan web/aplikasi untuk menyesuaikan ukurannya secara otomatis dan tetap rapi saat dibuka di layar HP, Tablet, maupun Komputer.",
+        analog: "Seperti air yang menyesuaikan bentuk wadahnya.",
+        promptExample: "Buatkan tampilan dashboard yang responsive design, sehingga terlihat rapi di layar HP dan laptop."
+      },
+      {
+        id: "dark-mode",
+        term: "Dark Mode / Light Mode",
+        category: "UI & Tampilan",
+        definition: "Fitur untuk mengubah skema warna latar belakang aplikasi menjadi gelap (malam) atau terang (siang) sesuai kenyamanan mata pengguna.",
+        analog: "Tombol sakelar lampu kamar.",
+        promptExample: "Sediakan tombol toggle untuk mengubah mode tampilan antara Dark Mode dan Light Mode."
+      },
+      {
+        id: "crud",
+        term: "CRUD (Create, Read, Update, Delete)",
+        category: "Fitur & Logika",
+        definition: "Empat fungsi dasar dalam pengelolaan data: Membuat data baru, Melihat data, Mengubah/Edit data, dan Menghapus data.",
+        analog: "Buku catatan harian: Menulis halaman baru, membaca, mencoret tulisan lama, atau menyobek halaman.",
+        promptExample: "Tolong buatkan fitur CRUD lengkap untuk manajemen data produk pada admin dashboard ini."
+      },
+      {
+        id: "authentication",
+        term: "Authentication (Auth)",
+        category: "Keamanan & Pengguna",
+        definition: "Proses verifikasi identitas pengguna untuk masuk ke dalam aplikasi, biasanya menggunakan Email & Password, Google Sign-In, atau OTP.",
+        analog: "Pemeriksaan KTP atau paspor oleh satpam sebelum masuk gedung.",
+        promptExample: "Tambahkan sistem Authentication dengan fitur Login Google dan Register menggunakan email."
+      },
+      {
+        id: "authorization",
+        term: "Authorization (Role Access)",
+        category: "Keamanan & Pengguna",
+        definition: "Aturan hak akses yang membatasi fitur apa saja yang boleh dibuka oleh tingkatan pengguna tertentu (misal: Admin vs User biasa).",
+        analog: "Kunci pintu kamar VVIP yang hanya dimiliki oleh staf tertentu.",
+        promptExample: "Terapkan Authorization di mana Role Admin bisa edit semua data, sedangkan Role Member hanya bisa melihat saja."
+      },
+      {
+        id: "api-integration",
+        term: "API (Application Programming Interface)",
+        category: "Backend & Data",
+        definition: "Jembatan penghubung yang memungkinkan aplikasi Anda mengambil data dari sistem lain (misal: Ambil data cuaca, kurir pengiriman, atau pembayaran).",
+        analog: "Pelayan restoran yang menyampaikan pesanan Anda ke koki di dapur lalu membawakannya kembali.",
+        promptExample: "Hubungkan aplikasi ini ke API RajaOngkir untuk menghitung biaya pengiriman secara otomatis."
+      },
+      {
+        id: "database",
+        term: "Database & Persistence",
+        category: "Backend & Data",
+        definition: "Tempat penyimpanan data aplikasi agar data tidak hilang ketika halaman web di-refresh atau aplikasi ditutup.",
+        analog: "Lemari arsip fisik yang tersusun rapi.",
+        promptExample: "Gunakan LocalStorage browser untuk persistensi data agar daftar favorit pengguna tidak hilang saat di-refresh."
+      },
+      {
+        id: "state-management",
+        term: "State Management",
+        category: "Frontend & Logika",
+        definition: "Cara aplikasi mengingat status atau kondisi saat ini secara realtime (misal: jumlah item dalam keranjang belanja yang langsung bertambah tanpa reload).",
+        analog: "Papan skor pertandingan bola yang langsung berubah saat ada gol.",
+        promptExample: "Gunakan React State / Signals untuk mengelola status keranjang belanja agar total harga diperbarui otomatis."
+      },
+      {
+        id: "mock-data",
+        term: "Mock Data / Dummy Data",
+        category: "Fitur & Logika",
+        definition: "Data tiruan atau contoh data mentah yang digunakan sementara waktu agar tampilan web terlihat hidup sebelum dihubungkan ke database asli.",
+        analog: "Makanan tiruan berbahan plastik yang dipajang di etalase restoran.",
+        promptExample: "Buatkan 10 sampel Mock Data pelanggan yang mencakup Nama, Email, Status Aktif, dan Tanggal Bergabung."
+      },
+      {
+        id: "pagination",
+        term: "Pagination",
+        category: "UI & Tampilan",
+        definition: "Pembagian daftar data yang sangat banyak menjadi beberapa halaman (Page 1, 2, 3) agar aplikasi tidak berat saat dibuka.",
+        analog: "Buku tebal yang dibagi menjadi bab-bab dan halaman tersendiri.",
+        promptExample: "Tampilkan tabel transaksi dengan fitur Pagination, maksimal 10 data per halaman."
+      },
+      {
+        id: "infinite-scroll",
+        term: "Infinite Scroll",
+        category: "UI & Tampilan",
+        definition: "Teknik memuat data baru secara terus menerus saat pengguna menggeser layar (scroll) ke paling bawah tanpa perlu klik tombol halaman berikutnya.",
+        analog: "Feed pada Instagram atau TikTok.",
+        promptExample: "Ubah daftar postingan agar menggunakan Infinite Scroll daripada tombol pagination biasa."
+      },
+      {
+        id: "modal-dialog",
+        term: "Modal / Pop-up Dialog",
+        category: "UI & Tampilan",
+        definition: "Jendela kotak kecil yang muncul melayang di atas layar utama untuk meminta konfirmasi atau menampilkan informasi penting.",
+        analog: "Kotak pesan konfirmasi sebelum Anda membuang file ke Recycle Bin.",
+        promptExample: "Saat pengguna menekan tombol hapus, tampilkan Modal Konfirmasi 'Apakah Anda yakin ingin menghapus data ini?'"
+      },
+      {
+        id: "toast-notification",
+        term: "Toast Notification",
+        category: "UI & Tampilan",
+        definition: "Pesan pemberitahuan berukuran kecil yang muncul sebentar di sudut layar (misal: 'Berhasil Disimpan!') lalu menghilang otomatis.",
+        analog: "Roti yang mendadak melompat keluar dari mesin pemanggang roti (pop-up cepat).",
+        promptExample: "Tampilkan Toast Notification berwarna hijau di pojok kanan atas setelah formulir berhasil dikirim."
+      },
+      {
+        id: "form-validation",
+        term: "Form Validation",
+        category: "Keamanan & Pengguna",
+        definition: "Pengecekan otomatis untuk memastikan pengguna mengisi formulir dengan benar (misal: format email sesuai, password minimal 8 karakter).",
+        analog: "Petugas pemeriksaan yang memastikan semua isi formulir sudah diisi lengkap sebelum stempel persetujuan.",
+        promptExample: "Beri Form Validation pada input email dan nomor HP agar pengguna tidak bisa memasukkan karakter yang salah."
+      },
+      {
+        id: "filter-sort",
+        term: "Filtering & Sorting",
+        category: "Fitur & Logika",
+        definition: "Filtering adalah menyaring data berdasarkan kriteria tertentu (misal: kategori murah). Sorting adalah mengurutkan data (misal: dari termurah ke termahal).",
+        analog: "Memilah baju menurut warna (Filtering) dan menyusunnya berdasarkan ukuran dari S ke XL (Sorting).",
+        promptExample: "Tambahkan opsi Filtering berdasarkan kategori produk dan Sorting berdasarkan harga tertinggi ke terendah."
+      },
+      {
+        id: "search-debounce",
+        term: "Search & Debouncing",
+        category: "Fitur & Logika",
+        definition: "Fitur pencarian cepat yang menunggu pengguna selesai mengetik beberapa milidetik sebelum melakukan pencarian agar sistem tidak lemot.",
+        analog: "Menunggu orang selesai berbicara sebelum memberi jawaban.",
+        promptExample: "Terapkan pencarian real-time dengan teknik Debounce 300ms pada kolom pencarian produk."
+      },
+      {
+        id: "skeleton-loader",
+        term: "Skeleton Loader / Placeholder",
+        category: "UI & Tampilan",
+        definition: "Tampilan berupa pola blok abu-abu samar yang berkedip sementara saat data sedang diproses atau diunduh dari internet.",
+        analog: "Sketsa cetak biru bangunan sebelum tembok asli dipasang.",
+        promptExample: "Gunakan Skeleton Loader saat data tabel sedang dimuat agar tampilan terasa lebih cepat dan profesional."
+      },
+      {
+        id: "system-instruction",
+        term: "System Instruction / Persona AI",
+        category: "Prompting AI Special",
+        definition: "Aturan peran awal yang diberikan kepada AI agar bertindak sesuai keahlian tertentu (misal: Bertindak sebagai Senior Developer).",
+        analog: "Memberikan naskah skrip dan kostum peran kepada aktor sebelum pentas.",
+        promptExample: "Bertindaklah sebagai Senior Fullstack Web Developer. Buatkan struktur kode HTML dan Tailwind CSS yang bersih."
+      },
+      {
+        id: "analytics-chart",
+        term: "Chart / Data Visualization",
+        category: "Fitur & Logika",
+        definition: "Komponen visual seperti grafik batang, garis, atau lingkaran untuk menampilkan ringkasan data statistik agar mudah dibaca.",
+        analog: "Grafik pertumbuhan penjualan mingguan.",
+        promptExample: "Tambahkan grafik penjualan bulanan menggunakan komponen Bar Chart yang interaktif."
+      },
+      {
+        id: "export-data",
+        term: "Export to CSV / PDF",
+        category: "Fitur & Logika",
+        definition: "Fitur untuk mengunduh laporan atau data yang ada di dalam aplikasi web menjadi file dokumen (seperti Excel/CSV atau PDF).",
+        analog: "Mencetak dokumen fisik dari layar komputer.",
+        promptExample: "Tambahkan tombol 'Export Data' untuk mengunduh data tabel transaksi dalam format file CSV."
+      }
+    ];
+
+    // Persistence Fallback Keys
+    const FAV_KEY = 'kamus_ai_favs_v2';
+    const LEARNED_KEY = 'kamus_ai_learned_v2';
+
+    let favorites = [];
+    let learned = [];
+
+    let currentCategory = 'Semua';
+    let currentSpecialFilter = 'all'; // 'all', 'fav', 'learned'
+    let searchQuery = '';
+
+    // Extracted categories
+    const categories = ['Semua', ...new Set(termsData.map(item => item.category))];
+
+    // Load Data with Safe Dual-Storage Fallback
+    function loadSavedState() {
+      try {
+        const favData = localStorage.getItem(FAV_KEY);
+        const learnedData = localStorage.getItem(LEARNED_KEY);
+        if (favData) favorites = JSON.parse(favData);
+        if (learnedData) learned = JSON.parse(learnedData);
+      } catch (err) {
+        console.warn('LocalStorage error, fallback ke memori sementara', err);
+      }
+    }
+
+    // Save Data safely
+    function saveState() {
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+        localStorage.setItem(LEARNED_KEY, JSON.stringify(learned));
+      } catch (err) {
+        console.warn('Gagal menyimpan ke LocalStorage', err);
+      }
+    }
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      renderCategoryPills();
+      renderCards();
+      updateCounters();
+      lucide.createIcons();
+
+      // Search Listener
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderCards();
+      });
+    });
+
+    // Render Category Filter Buttons
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryContainer');
+      container.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+          currentCategory === cat && currentSpecialFilter === 'all'
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+        }`;
+        btn.innerText = cat;
+        btn.onclick = () => {
+          currentCategory = cat;
+          currentSpecialFilter = 'all';
+          updateFilterButtonsUI();
+          renderCategoryPills();
+          renderCards();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // Set Special Filter (All, Fav, Learned)
+    function setSpecialFilter(filterType) {
+      currentSpecialFilter = filterType;
+      if (filterType !== 'all') {
+        currentCategory = 'Semua';
+      }
+      updateFilterButtonsUI();
+      renderCategoryPills();
+      renderCards();
+    }
+
+    function updateFilterButtonsUI() {
+      const btnAll = document.getElementById('btnAll');
+      const btnFav = document.getElementById('btnFav');
+      const btnLearned = document.getElementById('btnLearned');
+
+      // Reset styles
+      [btnAll, btnFav, btnLearned].forEach(btn => {
+        btn.className = "px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-1.5";
+      });
+
+      if (currentSpecialFilter === 'all') {
+        btnAll.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm";
+      } else if (currentSpecialFilter === 'fav') {
+        btnFav.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-amber-500 text-white shadow-sm";
+      } else if (currentSpecialFilter === 'learned') {
+        btnLearned.className = "px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm";
+      }
+    }
+
+    // Filter Logic
+    function getFilteredData() {
+      return termsData.filter(item => {
+        const matchesCategory = currentCategory === 'Semua' || item.category === currentCategory;
+
+        const matchesSearch = 
+          item.term.toLowerCase().includes(searchQuery) ||
+          item.definition.toLowerCase().includes(searchQuery) ||
+          item.promptExample.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery);
+
+        let matchesSpecial = true;
+        if (currentSpecialFilter === 'fav') {
+          matchesSpecial = favorites.includes(item.id);
+        } else if (currentSpecialFilter === 'learned') {
+          matchesSpecial = learned.includes(item.id);
+        }
+
+        return matchesCategory && matchesSearch && matchesSpecial;
+      });
+    }
+
+    // Render Cards
+    function renderCards() {
+      const grid = document.getElementById('termsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const filtered = getFilteredData();
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach(item => {
+        const isFav = favorites.includes(item.id);
+        const isLearned = learned.includes(item.id);
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-3xl border transition-all duration-200 hover:shadow-md flex flex-col justify-between overflow-hidden relative ${
+          isLearned ? 'border-emerald-200/80 bg-emerald-50/10' : 'border-slate-200/90'
+        }`;
+
+        card.innerHTML = `
+          <div class="p-5 sm:p-6">
+            <!-- Card Header & Actions -->
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-block px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100">
+                ${item.category}
+              </span>
+
+              <div class="flex items-center gap-1">
+                <!-- Checkmark / Learned Button -->
+                <button 
+                  onclick="toggleLearned('${item.id}')"
+                  title="${isLearned ? 'Tandai Belum Paham' : 'Tandai Sudah Paham'}"
+                  class="p-2 rounded-xl transition-all ${
+                    isLearned 
+                      ? 'bg-emerald-100 text-emerald-700' 
+                      : 'text-slate-300 hover:text-slate-500 hover:bg-slate-100'
+                  }"
+                >
+                  <i data-lucide="check-circle-2" class="w-5 h-5 ${isLearned ? 'fill-emerald-200' : ''}"></i>
+                </button>
+
+                <!-- Favorite Button -->
+                <button 
+                  onclick="toggleFavorite('${item.id}')"
+                  title="${isFav ? 'Hapus dari Favorit' : 'Tambah ke Favorit'}"
+                  class="p-2 rounded-xl transition-all ${
+                    isFav 
+                      ? 'bg-amber-50 text-amber-500' 
+                      : 'text-slate-300 hover:text-amber-400 hover:bg-slate-100'
+                  }"
+                >
+                  <i data-lucide="star" class="w-5 h-5 ${isFav ? 'fill-amber-400 text-amber-400' : ''}"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Term Title & Copy Button -->
+            <div class="flex items-center justify-between gap-2 mb-2 group">
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                ${item.term}
+              </h3>
+              <button 
+                onclick="copyText('${escapeQuotes(item.term)}', 'Istilah disalin!')"
+                title="Salin Istilah saja"
+                class="opacity-70 group-hover:opacity-100 p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
+              >
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Definition -->
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+              ${item.definition}
+            </p>
+
+            <!-- Real-World Analogy -->
+            <div class="bg-amber-50/70 border border-amber-200/60 rounded-2xl p-3 mb-4 flex items-start gap-2.5">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5"></i>
+              <p class="text-xs text-amber-900 font-medium leading-normal">
+                <strong class="font-bold text-amber-950">Analogi Gampang:</strong> ${item.analog}
+              </p>
+            </div>
+
+            <!-- AI Prompt Example Box -->
+            <div class="bg-slate-900 text-slate-200 rounded-2xl p-3.5 relative">
+              <div class="flex items-center justify-between mb-1.5 pb-1.5 border-b border-slate-800">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1">
+                  <i data-lucide="bot" class="w-3 h-3"></i> Contoh Prompt AI
+                </span>
+                <button 
+                  onclick="copyText('${escapeQuotes(item.promptExample)}', 'Contoh Prompt disalin!')"
+                  class="flex items-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-1 rounded-lg transition-all"
+                >
+                  <i data-lucide="copy" class="w-3 h-3"></i> Salin Prompt
+                </button>
+              </div>
+              <p class="text-xs font-mono text-slate-300 leading-relaxed italic">
+                "${item.promptExample}"
+              </p>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    function escapeQuotes(str) {
+      return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // Toggle Favorite Status
+    function toggleFavorite(id) {
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(favId => favId !== id);
+      } else {
+        favorites.push(id);
+      }
+      saveState();
+      updateCounters();
+      renderCards();
+    }
+
+    // Toggle Learned Status
+    function toggleLearned(id) {
+      if (learned.includes(id)) {
+        learned = learned.filter(lId => lId !== id);
+      } else {
+        learned.push(id);
+      }
+      saveState();
+      updateCounters();
+      renderCards();
+    }
+
+    // Update Counter Numbers
+    function updateCounters() {
+      document.getElementById('favCount').innerText = favorites.length;
+      document.getElementById('learnedCount').innerText = learned.length;
+      document.getElementById('totalCount').innerText = termsData.length;
+    }
+
+    // Copy Text to Clipboard & Show Toast
+    function copyText(text, msg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(msg);
+        } catch (err) {
+          console.error('Gagal menyalin', err);
+        }
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Show Toast Alert
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.innerText = message;
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
